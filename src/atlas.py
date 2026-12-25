@@ -413,7 +413,7 @@ class Atlas(nn.Module):
         bsz = len(query)
 
         query_mask_reader = (
-            self.reader_tokenizer.batch_encode_plus(
+            self.reader_tokenizer(
                 query,
                 max_length=self.opt.text_maxlength,
                 padding="longest",
@@ -620,7 +620,7 @@ class Atlas(nn.Module):
 
     def get_prefix_allowed_tokens_fn(self, prefix_str: Optional[str] = None):
         if prefix_str:
-            prefix_tokens_ids = self.reader_tokenizer.batch_encode_plus(prefix_str, add_special_tokens=False)[
+            prefix_tokens_ids = self.reader_tokenizer(prefix_str, add_special_tokens=False)[
                 "input_ids"
             ]
 
